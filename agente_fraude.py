@@ -82,7 +82,18 @@ if df is not None:
         # Medidas de Tendência Central e Variabilidade
         st.markdown("**Quais são as medidas de tendência central (média, mediana)?**")
         st.markdown("**Qual a variabilidade dos dados (desvio padrão, variância)?**")
-        st.dataframe(df.describe().T[['mean', '50%', 'std', 'var']])
+               # Medidas de Tendência Central e Variabilidade
+        st.markdown("**Quais são as medidas de tendência central (média, mediana)?**")
+        st.markdown("**Qual a variabilidade dos dados (desvio padrão, variância)?**")
+        
+        # Calcula as estatísticas básicas (mean, 50%, std)
+        estatisticas = df.describe().T[['mean', '50%', 'std']]
+        
+        # Adiciona a variância, que não é incluída por padrão no .describe()
+        estatisticas['var'] = df.var()
+        
+        st.dataframe(estatisticas)
+
 
     # 2. Identificação de Padrões e Tendências
     def analisar_padroes_tendencias(df):
